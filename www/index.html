@@ -31,8 +31,35 @@ h2{font-size:15px;margin:0 0 8px;color:#f4e4b1}.muted{font-size:11px;color:var(-
 .notice{font-size:10px;color:#9eb1a1;line-height:1.5;text-align:center;margin:14px 4px}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#e7c86e;color:#1b281b;padding:10px 15px;border-radius:22px;font-weight:850;font-size:12px;opacity:0;transition:.2s;z-index:9;white-space:nowrap}
 .toast.show{opacity:1}.hidden{display:none!important}
 @media(max-width:420px){.tabs{gap:3px}.tab{font-size:10px;padding:9px 2px}.resources{gap:4px}.resource{font-size:9px}.resource b{font-size:12px}.grid{grid-template-columns:1fr}}
+
+#authGate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,rgba(5,18,11,.96),rgba(14,39,24,.98));}
+#authGate.hidden{display:none!important}
+.authCard{width:min(100%,420px);padding:26px 22px;border:1px solid #71864e;border-radius:22px;background:linear-gradient(145deg,#1a3023,#102219);box-shadow:0 20px 60px #0009;text-align:center}
+.authTree{font-size:76px;filter:drop-shadow(0 0 18px #b5e97c88)}
+.authTitle{font-size:26px;font-weight:950;letter-spacing:1px;color:#c7e99d;margin:5px 0}
+.authSub{color:#d1dfd1;font-size:13px;line-height:1.55;margin:8px 0 18px}
+.googleBtn{width:100%;padding:14px 12px;font-size:14px;background:#f7f4e8;color:#203326;border:0;border-radius:12px}
+.googleBtn:disabled{opacity:.6}
+.authMessage{min-height:20px;margin-top:12px;color:#e8c66d;font-size:12px;line-height:1.4}
+.authFoot{margin-top:14px;color:#9eb1a1;font-size:10px;line-height:1.5}
+#accountBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#172b20;font-size:11px;color:var(--muted)}
+#accountBar button{padding:6px 9px;font-size:10px}
+
 </style></head>
 <body>
+
+<div id="authGate">
+  <section class="authCard">
+    <div class="authTree">🌳</div>
+    <div class="authTitle">ECOVERSE</div>
+    <div class="kicker">CIVILIZAÇÕES DA NATUREZA</div>
+    <p class="authSub">Entre com sua conta Google para acessar sua civilização.</p>
+    <button class="googleBtn" id="googleLoginBtn" onclick="loginWithGoogle()">G&nbsp; Continuar com Google</button>
+    <div class="authMessage" id="authMessage">Conectando ao serviço de autenticação...</div>
+    <p class="authFoot">Seu progresso atual ainda fica salvo neste aparelho. A sincronização entre dispositivos será adicionada em uma próxima etapa.</p>
+  </section>
+</div>
+
 <header><div class="wrap">
  <div class="brand">🍃 ECOVERSE<small>CIVILIZAÇÕES DA NATUREZA</small></div>
  <div class="resources">
@@ -237,6 +264,74 @@ function createCharacter(type){
  save();toast('Produção de '+profession.label+' iniciada! Tempo: '+profession.seconds+' segundos.');
 }
 window.createCharacter=createCharacter;
+
+// Autenticação nativa Google via @capacitor-firebase/authentication.
+// No APK Android, o plugin fica disponível pelo bridge do Capacitor.
+function getFirebaseAuthPlugin(){
+  return window.Capacitor?.Plugins?.FirebaseAuthentication || null;
+}
+function showAuthMessage(message){const el=document.getElementById('authMessage');if(el)el.textContent=message;}
+function setAuthenticated(user){
+  const gate=document.getElementById('authGate');
+  const bar=document.getElementById('accountBar');
+  const name=document.getElementById('accountName');
+  if(user){
+    gate?.classList.add('hidden');
+    bar?.classList.remove('hidden');
+    if(name)name.textContent=user.displayName || user.email || 'Conta Google conectada';
+  }else{
+    gate?.classList.remove('hidden');
+    bar?.classList.add('hidden');
+  }
+}
+async function loginWithGoogle(){
+  const btn=document.getElementById('googleLoginBtn');
+  const plugin=getFirebaseAuthPlugin();
+  if(!plugin || typeof plugin.signInWithGoogle!=='function'){
+    showAuthMessage('Abra o aplicativo ECOVERSE instalado no Android para entrar com Google. O login nativo não funciona nesta prévia do navegador.');
+    return;
+  }
+  btn.disabled=true;
+  showAuthMessage('Abrindo o acesso seguro do Google...');
+  try{
+    const result=await plugin.signInWithGoogle();
+    const user=result?.user;
+    if(!user)throw new Error('O Google não retornou os dados da conta.');
+    setAuthenticated(user);
+    showAuthMessage('');
+  }catch(error){
+    console.error('Falha no login Google:',error);
+    const msg=error?.message || 'Não foi possível concluir o login.';
+    showAuthMessage(msg.includes('cancel')?'Login cancelado. Você pode tentar novamente.':'Falha no login: '+msg);
+  }finally{
+    btn.disabled=false;
+  }
+}
+async function logoutGoogle(){
+  const plugin=getFirebaseAuthPlugin();
+  try{
+    if(plugin?.signOut)await plugin.signOut();
+  }catch(error){console.error('Falha ao sair:',error);}
+  setAuthenticated(null);
+  showAuthMessage('Você saiu da sua conta Google.');
+}
+async function restoreGoogleSession(){
+  const plugin=getFirebaseAuthPlugin();
+  if(!plugin || typeof plugin.getCurrentUser!=='function'){
+    showAuthMessage('Abra o aplicativo ECOVERSE no Android para entrar com Google.');
+    return;
+  }
+  try{
+    const result=await plugin.getCurrentUser();
+    if(result?.user)setAuthenticated(result.user);
+    else showAuthMessage('Entre com sua conta Google para continuar.');
+  }catch(error){
+    console.warn('Não foi possível restaurar a sessão:',error);
+    showAuthMessage('Entre com sua conta Google para continuar.');
+  }
+}
+document.addEventListener('DOMContentLoaded',restoreGoogleSession);
+
 function render(){
  const vipLevel=getVipLevel(),currentTier=vipTiers[vipLevel-1],nextTier=vipTiers[vipLevel];
  $('vipBadge').textContent='VIP '+vipLevel;$('vipCurrent').textContent='VIP '+vipLevel;$('vipLifetime').textContent=s.vipPurchasedGems.toLocaleString('pt-BR');
