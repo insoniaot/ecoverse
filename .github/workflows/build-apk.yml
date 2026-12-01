@@ -1,3 +1,4 @@
+
 name: Gerar APK do ECOVERSE
 
 on:
@@ -30,8 +31,33 @@ jobs:
       - name: Criar projeto Android
         run: npx cap add android
 
-      - name: Sincronizar ECOVERSE
+      - name: Instalar configuração Firebase
+        run: |
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
+
+      - name: Ativar suporte ao Google
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/variables.gradle")
+          s = p.read_text()
+          s = s.replace(
+              "ext {",
+              "ext {\n    rgcfaIncludeGoogle = true\n    androidxCredentialsVersion = '1.3.0'",
+              1
+          )
+          p.write_text(s)
+          PY
+
+      - name: Sincronizar plugins
         run: npx cap sync android
+
+      - name: Recuperar chave de teste
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ecoverse-debug-keystore-v1
 
       - name: Gerar APK
         working-directory: android
@@ -39,9 +65,25 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Gerar SHA-1
+        run: |
+          keytool -list -v \
+            -keystore ~/.android/debug.keystore \
+            -alias androiddebugkey \
+            -storepass android \
+            -keypass android > SHA1-ECOVERSE.txt
+
+          cat SHA1-ECOVERSE.txt
+
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: ECOVERSE-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Disponibilizar SHA-1
+        uses: actions/upload-artifact@v4
+        with:
+          name: ECOVERSE-SHA1
+          path: SHA1-ECOVERSE.txt
