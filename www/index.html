@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102219"><title>ECOVERSE — Civilizações da Natureza</title>
+<style>
+:root{--bg:#0b1711;--panel:#172b20;--line:#3c5944;--gold:#e8c66d;--green:#a5d77c;--muted:#b4c3b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#25452e,#0b1711 68%);color:#f7f4e8;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:14px 15px;background:#102219;border-bottom:1px solid var(--line)}.wrap{max-width:760px;margin:auto}.brand{font-weight:950;font-size:24px;letter-spacing:1px;color:#c7e99d}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--gold)}
+.resources{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}.resource{background:#1c3425;border:1px solid var(--line);border-radius:10px;padding:7px 3px;text-align:center;font-size:10px;color:var(--muted)}.resource b{display:block;color:white;font-size:14px;margin-top:2px}
+main{max-width:760px;margin:auto;padding:14px 12px 35px}.card{background:linear-gradient(145deg,#1a3023,#12251b);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:11px;box-shadow:0 8px 25px #0003}
+.hero{text-align:center;background:radial-gradient(ellipse at 50% 36%,#5d8a45,#274b31 35%,#14291d 76%);padding:15px}
+.kicker{font-size:10px;color:#d7e9b6;letter-spacing:2px;font-weight:800}.tree{font-size:100px;line-height:1.2;filter:drop-shadow(0 0 20px #b5e97c88);margin:4px 0}
+h1{font-size:22px;margin:3px 0 5px}.sub{color:#d1dfd1;font-size:12px;line-height:1.5}.level{color:var(--gold);font-weight:850;font-size:17px;margin-top:7px}
+.progress{height:8px;background:#344638;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#80bb59,#e9d17d);transition:width .2s}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}
+button{border:1px solid #829a59;background:linear-gradient(#567d3f,#34532d);color:white;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.primary{width:100%;margin-top:10px}.gold{border-color:#b79a4b;background:linear-gradient(#987b35,#66501e)}
+h2{font-size:15px;margin:0 0 8px;color:#f4e4b1}.muted{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.pill{display:inline-block;background:#284333;border:1px solid #49654c;color:#d9e8d5;border-radius:20px;padding:4px 8px;font-size:10px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:5;padding:7px;background:#102219;border:1px solid var(--line);border-radius:13px}
+.tab{padding:10px 4px;background:#172b20;border:1px solid #496348;color:#dce8d9;font-size:11px}
+.tab.active{background:linear-gradient(#987b35,#66501e);border-color:#d2b75d;color:#fff}
+.tabPanel{display:block}
+.workerbar{display:flex;justify-content:space-between;gap:8px;background:#102219;border:1px solid var(--line);padding:10px;border-radius:11px;margin-top:9px}.workerbar b{font-size:16px;color:var(--gold)}.workerbar small{display:block;color:var(--muted);font-size:10px}
+.site{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:9px;background:#1a3023}.siteTop{display:flex;gap:8px;align-items:center}.site#characterCreator>.siteTop{padding:3px 4px 9px}.site#characterCreator>.siteTop .siteInfo b{font-size:13px}.site#characterCreator>.building .info small{margin-top:2px}.siteIcon{font-size:27px;width:33px;text-align:center}.siteInfo{flex:1;min-width:0}.siteInfo b{display:block;font-size:12px}.siteInfo small{color:var(--muted);font-size:10px;line-height:1.4;display:block}
+.siteActions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px;flex-wrap:wrap}.qtyChoices{display:flex;gap:5px;flex-wrap:wrap}.qtyChoices button{min-width:42px;padding:8px 10px;background:#102219;border:1px solid #496348;color:#dce8d9}.qtyChoices button.selected{background:linear-gradient(#987b35,#66501e);border-color:#d2b75d;color:#fff}.sendBtn{flex:1;min-width:100px}
+.job{background:#0f2017;border:1px solid #496348;border-radius:10px;padding:10px;margin-top:8px}.jobHead{display:flex;justify-content:space-between;gap:8px;font-size:11px}.jobHead strong{color:var(--gold);font-variant-numeric:tabular-nums}.jobFoot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.jobActions{display:flex;justify-content:flex-end;margin-top:8px}.cancelJob{background:linear-gradient(#8b3434,#5d2222);border:1px solid #b65a5a;padding:6px 10px;font-size:11px}
+#researchArea{margin-top:12px}#researchArea .building{padding:12px;margin-top:10px;border-color:#71864e;background:linear-gradient(120deg,#203b29,#172b20)}#researchArea .building button{min-width:86px}.vip-tier{align-items:flex-start;cursor:help}.vip-tier .vip-perks{display:block;margin-top:5px;color:#d4e2ce;line-height:1.5}.building{display:flex;gap:9px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:11px;background:#1a3023;margin-top:8px}.building .ico{font-size:26px}.building .info{flex:1;min-width:0}.building b{display:block;font-size:12px}.building small{font-size:10px;color:var(--muted);display:block;line-height:1.4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{margin-top:8px}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.field select{width:100%;background:#102219;color:white;border:1px solid #496348;border-radius:8px;padding:9px}
+.notice{font-size:10px;color:#9eb1a1;line-height:1.5;text-align:center;margin:14px 4px}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#e7c86e;color:#1b281b;padding:10px 15px;border-radius:22px;font-weight:850;font-size:12px;opacity:0;transition:.2s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1}.hidden{display:none!important}
+@media(max-width:420px){.tabs{gap:3px}.tab{font-size:10px;padding:9px 2px}.resources{gap:4px}.resource{font-size:9px}.resource b{font-size:12px}.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="brand">🍃 ECOVERSE<small>CIVILIZAÇÕES DA NATUREZA</small></div>
+ <div class="resources">
+  <div class="resource">🪵 MADEIRA<b id="wood">0</b></div><div class="resource">🪨 PEDRA<b id="stone">0</b></div><div class="resource">🌾 ALIMENTO<b id="food">0</b></div><div class="resource">🔷 CRISTAIS<b id="crystal">0</b></div><div class="resource">💎 GEMAS<b id="gems">0</b></div>
+ </div>
+</div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Menu principal">
+ <button class="tab active" data-tab="inicio" onclick="showTab('inicio')">🌳 Início</button>
+ <button class="tab" data-tab="coletas" onclick="showTab('coletas')">🗺️ Coletas</button>
+ <button class="tab" data-tab="pesquisas" onclick="showTab('pesquisas')">🔬 Pesquisas</button>
+ <button class="tab" data-tab="civilizacao" onclick="showTab('civilizacao')">🏕️ Civilização</button>
+ <button class="tab" data-tab="vip" onclick="showTab('vip')">💎 VIP & Loja</button>
+ <button class="tab" data-tab="bag" onclick="showTab('bag')">🎒 Bolsa</button>
+</nav>
+<div class="tabPanel" id="tab-inicio">
+<section class="card hero"><div class="kicker">O DESPERTAR DA CIVILIZAÇÃO</div><div class="tree" id="treeArt">🌱</div><h1>Árvore Ancestral</h1><div class="level" id="treeLevel">NÍVEL 1 / 5</div><p class="sub" id="treeText"></p><div class="progress"><span id="treeProgress"></span></div><div class="stats"><span id="treeStatus"></span><span id="treeNext"></span></div><button class="primary gold" id="upgradeTree">Evoluir Árvore Ancestral</button><p class="muted" id="treeCost" style="margin-top:7px"></p></section>
+
+</div>
+<div class="tabPanel hidden" id="tab-coletas">
+<section class="card"><div class="stats"><h2>🧑‍🌾 Trabalhadores</h2><span class="pill" id="workerStage">Equipe inicial</span></div><div class="workerbar"><div><b id="available">3 / 3</b><small>Disponíveis / capacidade</small></div><div style="text-align:right"><b id="busy">0 ocupados</b><small>Em tarefas de coleta</small></div><div style="text-align:right"><b id="total">3</b><small>Total recrutado</small></div></div><p class="muted" style="margin-top:8px">Escolha quantos trabalhadores enviar. Mais trabalhadores aumentam a recompensa, mas a coleta demora mais e deixa sua equipe ocupada.</p></section>
+
+<section class="card"><h2>🗺️ Locais de coleta</h2><p class="muted">Os locais ficam disponíveis desde o início. Quando o tempo termina, os recursos são depositados automaticamente no seu estoque.</p><div id="sites"></div><div id="jobs"></div></section>
+
+</div>
+<div class="tabPanel hidden" id="tab-civilizacao">
+<section class="card" id="buildingsPanel"><div class="stats"><h2>🏕️ Sua civilização</h2><span class="pill" id="unlockBuildings">Desbloqueia no nível 5</span></div><p class="muted" id="buildingIntro">Sua civilização está liberada desde o nível 1. Você já pode recrutar personagens por função: lenhadores, mineradores, agricultores e outros especialistas.</p>
+<div class="site" id="characterCreator">
+ <div class="siteTop"><div class="siteInfo"><b>Recrutar especialistas</b><small>Escolha a função do personagem. Cada especialista trabalha na coleta do recurso correspondente. Nesta fase de teste, o recrutamento é gratuito.</small></div></div>
+ <div class="building"><div class="ico">🪓</div><div class="info"><b>Lenhador</b><small>Especialista em coletar madeira no Bosque Verdejante.</small><small>Custo: 🪵 30 madeira · 🌾 20 alimentos</small><small>Tempo de criação: 1 minuto</small><small id="count-wood">Na equipe: 0</small></div><button onclick="createCharacter('wood')">＋ Recrutar</button></div>
+ <div class="building"><div class="ico">⛏️</div><div class="info"><b>Minerador</b><small>Especialista em extrair pedras na Pedreira Antiga.</small><small>Custo: 🪵 20 madeira · 🌾 20 alimentos · 🪨 15 pedras</small><small>Tempo de criação: 1 minuto e 30 segundos</small><small id="count-stone">Na equipe: 0</small></div><button onclick="createCharacter('stone')">＋ Recrutar</button></div>
+ <div class="building"><div class="ico">🌾</div><div class="info"><b>Agricultor</b><small>Especialista em produzir alimentos nos Campos Férteis.</small><small>Custo: 🪵 20 madeira · 🌾 30 alimentos</small><small>Tempo de criação: 45 segundos</small><small id="count-food">Na equipe: 0</small></div><button onclick="createCharacter('food')">＋ Recrutar</button></div>
+ <div class="building"><div class="ico">💠</div><div class="info"><b>Coletor de Cristais</b><small>Especialista em extrair cristais raros na Gruta dos Cristais.</small><small>Custo: 🪵 40 madeira · 🪨 25 pedras · 🌾 20 alimentos</small><small>Tempo de criação: 2 minutos</small><small id="count-crystal">Na equipe: 0</small></div><button onclick="createCharacter('crystal')">＋ Recrutar</button></div>
+ <div id="pendingCharacters"></div><div id="characterList"></div>
+</div>
+<div id="buildings"></div></section>
+
+</div>
+<div class="tabPanel hidden" id="tab-pesquisas">
+<section class="card"><h2>🔬 Centro de Pesquisas</h2><p class="muted">Pesquisas aumentam a velocidade de evolução e desenvolvimento. As pesquisas ficam disponíveis desde o nível 1 da Árvore Ancestral.</p><div id="researchArea"></div></section>
+</div>
+<div class="tabPanel hidden" id="tab-vip">
+<section class="card">
+ <div class="stats"><h2>💎 Clube VIP ECOVERSE</h2><span class="pill" id="vipBadge">VIP 0</span></div>
+ <p class="muted">Seu nível VIP aumenta conforme o total de gemas compradas com dinheiro real. Gastar gemas na loja não reduz seu nível VIP: a progressão é permanente.</p>
+ <div class="workerbar"><div><b id="vipCurrent">VIP 0</b><small>Nível atual</small></div><div style="text-align:right"><b id="vipLifetime">0</b><small>Gemas compradas acumuladas</small></div></div>
+ <div class="progress"><span id="vipProgress"></span></div>
+ <p class="muted" id="vipNextText">Compre gemas para começar sua progressão VIP.</p>
+ <div id="vipBenefits"></div>
+</section>
+<section class="card">
+ <h2>🛒 Loja VIP — Recursos</h2>
+ <p class="muted" id="shopIntro">A loja exclusiva é liberada a partir do VIP 1. Troque gemas por pacotes de recursos para acelerar sua civilização.</p>
+ <div id="vipShop"></div><div class="card"><h2>⚡ Loja de Aceleradores</h2><p class="muted">Compre com gemas. Os itens adquiridos vão diretamente para sua Bolsa.</p><div id="acceleratorShop"></div></div>
+</section>
+<div class="tabPanel hidden" id="tab-bag">
+<section class="card">
+ <h2>🎒 Bolsa de Itens</h2>
+ <p class="muted">Tudo o que você comprar na loja ficará guardado aqui. Use os itens quando quiser.</p>
+ <div id="bagContents"></div>
+</section>
+</div>
+<section class="card">
+ <h2>🧪 Ferramenta de teste do protótipo</h2>
+ <p class="muted">Simula uma compra de gemas para testar os níveis VIP. Não realiza cobrança real. Esta ferramenta será removida quando a loja de pagamentos oficial for integrada.</p>
+ <button class="primary gold" onclick="simulateGemPurchase(100)">Simular compra de 100 gemas</button>
+</section>
+</div>
+<p class="notice">Protótipo de mecânicas. Tempos reduzidos para teste. Por enquanto, o progresso fica salvo somente neste navegador/aparelho. O login real com Google/Gmail e a sincronização na nuvem ainda precisam ser conectados a um serviço de autenticação e banco de dados.</p>
+</main><div class="toast" id="toast"></div>
+<script>
+const defaults={tree:1,wood:0,stone:0,food:0,crystal:0,gems:0,vipPurchasedGems:0,totalWorkers:3,capacity:3,camp:0,characterHut:0,infirmary:0,warehouse:0,researchCenter:0,research:0,researchLevels:{forestry:0,agriculture:0,mining:0,logistics:0},characters:[],pendingCharacters:[],pendingBuildings:[],pendingResearch:[],accelerators:{construction:0,research:0,character:0},bagResources:{wood:0,stone:0,food:0,crystal:0},jobs:[]};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem('ecoverse_v3')||'{}')};s.researchLevels={...defaults.researchLevels,...(s.researchLevels||{})};s.characters=Array.isArray(s.characters)?s.characters:[];s.characters=s.characters.map(c=>typeof c==='string'?{type:c}:c);s.pendingCharacters=Array.isArray(s.pendingCharacters)?s.pendingCharacters:[];s.pendingBuildings=Array.isArray(s.pendingBuildings)?s.pendingBuildings:[];s.pendingResearch=Array.isArray(s.pendingResearch)?s.pendingResearch:[];s.accelerators={construction:0,research:0,character:0,...(s.accelerators||{})};s.bagResources={wood:0,stone:0,food:0,crystal:0,...(s.bagResources||{})};s.vipPurchasedGems=Number(s.vipPurchasedGems)||0;}catch(e){s={...defaults}}
+const $=id=>document.getElementById(id);
+function treeCost(level){let n=level-1;return {wood:Math.round(20*Math.pow(n,1.55)),stone:Math.round(10*Math.pow(n,1.6))}}
+function treeAppearance(level){if(level===1)return '🌱';if(level<=3)return '🌿';if(level<=8)return '🌳';if(level<=14)return '🌲';if(level<=20)return '🌳';if(level<=25)return '🌲';return '🌳'}
+function treeDescription(level){if(level===5)return 'A Árvore Ancestral despertou novas estruturas para sua civilização. Mas sua evolução continua até o nível 30.';if(level===30)return 'A Árvore Ancestral alcançou seu poder máximo. Uma força lendária protege toda a civilização.';if(level<5)return ['','Toda civilização começa com uma semente. Cuide dela e desperte a força da natureza.','As primeiras raízes estão firmes. A Árvore Ancestral começa a despertar.','O tronco ganha força e suas raízes se aprofundam.','A copa se expande. Prepare recursos para o grande despertar.'][level];return 'A árvore cresce e fica mais forte. Seu tronco se torna mais robusto, a copa se expande e sua energia natural aumenta.'}
+const sites=[{id:'wood',icon:'🌲',name:'Bosque Verdejante',desc:'Recolha madeira entre as árvores.',base:30,sec:25,res:'wood',unit:'madeira'},{id:'stone',icon:'⛰️',name:'Pedreira Antiga',desc:'Extraia pedras das encostas.',base:22,sec:32,res:'stone',unit:'pedra'},{id:'food',icon:'🌾',name:'Campos Férteis',desc:'Cultive alimento para a aldeia.',base:26,sec:22,res:'food',unit:'alimento'},{id:'crystal',icon:'💠',name:'Gruta dos Cristais',desc:'Explore cavernas profundas e extraia cristais raros.',base:8,sec:55,res:'crystal',unit:'cristais'}];
+function save(){localStorage.setItem('ecoverse_v3',JSON.stringify(s));render()}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function fmt(ms){let n=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+const vipTiers=[
+ {level:1,required:100,discount:0,title:'Aventureiro',perks:['Acesso à Loja VIP','Presente de boas-vindas: 50 gemas (bônus único)']},
+ {level:2,required:300,discount:2,title:'Explorador',perks:['2% de desconto na Loja VIP','Bônus de +2% na coleta de madeira']},
+ {level:3,required:600,discount:4,title:'Desbravador',perks:['4% de desconto na Loja VIP','Bônus de +2% na coleta de pedras']},
+ {level:4,required:1000,discount:6,title:'Guardião',perks:['6% de desconto na Loja VIP','Bônus de +2% na coleta de alimentos']},
+ {level:5,required:1500,discount:8,title:'Protetor da Natureza',perks:['8% de desconto na Loja VIP','Fila extra para criação de personagens']},
+ {level:6,required:2200,discount:10,title:'Mestre da Natureza',perks:['10% de desconto na Loja VIP','Bônus de +5% no tempo de coleta']},
+ {level:7,required:3000,discount:12,title:'Lorde da Floresta',perks:['12% de desconto na Loja VIP','Presente semanal de recursos']},
+ {level:8,required:4000,discount:15,title:'Soberano Verde',perks:['15% de desconto na Loja VIP','Bônus de +5% em todas as coletas']},
+ {level:9,required:5500,discount:18,title:'Lenda Ancestral',perks:['18% de desconto na Loja VIP','Fila extra de pesquisa']},
+ {level:10,required:7500,discount:20,title:'Guardião Ancestral',perks:['20% de desconto na Loja VIP','Bônus de +10% em todas as coletas','Presente semanal exclusivo','Emblema lendário VIP 10']}
+];
+const shopPacks=[
+ {id:'wood',icon:'🪵',name:'Pacote de Madeira',amount:500,price:50},
+ {id:'stone',icon:'🪨',name:'Pacote de Pedra',amount:400,price:50},
+ {id:'food',icon:'🌾',name:'Pacote de Alimentos',amount:500,price:45},
+ {id:'crystal',icon:'🔷',name:'Pacote de Cristais',amount:100,price:100},
+ {id:'mixed',icon:'🎒',name:'Suprimentos da Civilização',amounts:{wood:300,stone:250,food:300},price:120}
+];
+function getVipLevel(){let level=0;for(const tier of vipTiers)if(s.vipPurchasedGems>=tier.required)level=tier.level;return level}
+function simulateGemPurchase(amount){s.gems+=amount;s.vipPurchasedGems+=amount;save();toast('Compra simulada! +'+amount+' gemas. VIP atualizado.')}
+const acceleratorPacks=[
+ {id:'construction',icon:'🏗️',name:'Acelerador de Construção',price:40},
+ {id:'research',icon:'🔬',name:'Acelerador de Pesquisa',price:45},
+ {id:'character',icon:'🧑‍🌾',name:'Acelerador de Personagem',price:35}
+];
+function buyAccelerator(type){const p=acceleratorPacks.find(x=>x.id===type);if(!p)return;const level=getVipLevel();if(level<1){toast('A loja é liberada a partir do VIP 1.');return}const price=Math.max(1,Math.ceil(p.price*(1-vipTiers[level-1].discount/100)));if(s.gems<price){toast('Gemas insuficientes para comprar este acelerador.');return}s.gems-=price;s.accelerators[type]=(s.accelerators[type]||0)+1;save();toast(p.name+' comprado e guardado na Bolsa!')}
+function buyShopPack(id){
+ const pack=shopPacks.find(p=>p.id===id);if(!pack)return;
+ const level=getVipLevel();if(level<1){toast('A loja VIP é liberada a partir do VIP 1.');return}
+ const discount=vipTiers[level-1].discount,price=Math.max(1,Math.ceil(pack.price*(1-discount/100)));
+ if(s.gems<price){toast('Gemas insuficientes.');return}
+ s.gems-=price;if(pack.amounts){for(const [k,v] of Object.entries(pack.amounts))s.bagResources[k]=(s.bagResources[k]||0)+v}else s.bagResources[pack.id]=(s.bagResources[pack.id]||0)+pack.amount;
+ save();toast(pack.name+' adquirido com sucesso!');
+}
+const researchDefs=[
+ {id:'forestry',icon:'🌲',name:'Silvicultura',desc:'Aprimora técnicas de manejo florestal e aumenta a madeira recebida nas coletas.',effect:'+15% de madeira por nível',max:5,resource:'wood'},
+ {id:'agriculture',icon:'🌾',name:'Agricultura Sustentável',desc:'Desenvolve sementes e métodos de cultivo para produzir mais alimento.',effect:'+15% de alimento por nível',max:5,resource:'food'},
+ {id:'mining',icon:'⛏️',name:'Engenharia de Mineração',desc:'Melhora ferramentas e técnicas de extração de pedras.',effect:'+15% de pedra por nível',max:5,resource:'stone'},
+ {id:'logistics',icon:'📜',name:'Logística da Civilização',desc:'Organiza turnos e rotas para reduzir o tempo de todas as coletas.',effect:'−6% no tempo de coleta por nível',max:5,resource:'time'}
+];
+function speedFactor(){return Math.max(.55,1-(s.researchLevels.logistics||0)*.06)}
+function researchCost(level){return {crystal:20+level*20,food:30+level*15,wood:level>=2?20+level*10:0}}
+function researchOne(id){
+ const r=researchDefs.find(x=>x.id===id);if(!r)return;
+ const level=s.researchLevels[id]||0;
+ if(level>=r.max){toast('Esta pesquisa já está no nível máximo.');return}
+ if(s.pendingResearch.some(x=>x.id===id)){toast('Esta pesquisa já está em andamento.');return}
+ const cost=researchCost(level);
+ if(s.crystal<cost.crystal||s.food<cost.food||s.wood<cost.wood){toast('Recursos insuficientes. Confira o custo desta pesquisa.');return}
+ s.crystal-=cost.crystal;s.food-=cost.food;s.wood-=cost.wood;
+ const started=Date.now();s.pendingResearch.push({id,started,ends:started+60*1000});
+ save();toast('Pesquisa de '+r.name+' iniciada! Tempo: 1 minuto.');
+}
+function completeResearch(){
+ const now=Date.now(),done=s.pendingResearch.filter(x=>now>=x.ends);if(!done.length)return;
+ s.pendingResearch=s.pendingResearch.filter(x=>now<x.ends);
+ done.forEach(x=>{s.researchLevels[x.id]=(s.researchLevels[x.id]||0)+1});
+ s.research=Object.values(s.researchLevels).reduce((a,v)=>a+v,0);save();
+ done.forEach(x=>{const r=researchDefs.find(y=>y.id===x.id);toast('Pesquisa concluída: '+r.name+'!')});
+}
+
+function upgradeTree(){if(s.tree>=30){toast('A Árvore Ancestral já alcançou o nível máximo!');return}if(s.pendingBuildings.some(x=>x.id==='tree')){toast('A Árvore Ancestral já está evoluindo.');return}let next=s.tree+1,c=treeCost(next);if(s.wood<c.wood||s.stone<c.stone){toast('Recursos insuficientes. Para o nível '+next+' são necessários '+c.wood+' madeiras e '+c.stone+' pedras.');return}s.wood-=c.wood;s.stone-=c.stone;let started=Date.now();s.pendingBuildings.push({id:'tree',started,ends:started+120000,next});save();toast('🌳 Evolução da Árvore Ancestral iniciada!')}
+
+function startJob(id,qty){let free=s.totalWorkers-s.jobs.reduce((a,j)=>a+j.qty,0);qty=Number(qty);if(qty>free||qty<1){toast('Trabalhadores insuficientes.');return}let p=sites.find(x=>x.id===id);let duration=Math.round(p.sec*(1+(qty-1)*.35)*speedFactor()*1000);let multiplier=p.res==='wood'?1+(s.researchLevels.forestry||0)*.15:p.res==='food'?1+(s.researchLevels.agriculture||0)*.15:p.res==='stone'?1+(s.researchLevels.mining||0)*.15:1;let reward=Math.round(p.base*qty*multiplier);s.jobs.push({id,qty,started:Date.now(),ends:Date.now()+duration,reward});save();toast(qty+' trabalhador(es) enviado(s) para '+p.name+'.')}
+function cancelJob(i){let j=s.jobs[i];if(!j)return;let p=sites.find(x=>x.id===j.id);if(!confirm('Cancelar esta coleta em '+p.name+'? Os recursos desta tarefa não serão recebidos e os trabalhadores ficarão livres.'))return;s.jobs.splice(i,1);save();toast('Coleta cancelada. Trabalhadores liberados.')}
+const acceleratorNames={construction:'Acelerador de Construção',research:'Acelerador de Pesquisa',character:'Acelerador de Personagem'};
+function addAccelerator(type){if(!(type in s.accelerators))return;s.accelerators[type]++;save();toast(acceleratorNames[type]+' adicionado ao inventário.')}
+function useAccelerator(type,index){
+ if(!s.accelerators[type]){toast('Você não possui esse acelerador.');return}
+ let list=type==='construction'?s.pendingBuildings:type==='research'?s.pendingResearch:s.pendingCharacters;
+ let item=list[index];if(!item){toast('Nenhuma atividade disponível para acelerar.');return}
+ const now=Date.now(),remaining=Math.max(0,item.ends-now),reduction=Math.ceil(remaining*.25);
+ if(remaining<=0){toast('Esta atividade já está concluída.');return}
+ item.ends=Math.max(now+1000,item.ends-reduction);s.accelerators[type]--;
+ save();toast('⚡ Tempo reduzido em '+fmt(reduction)+'!');
+}
+function claimBagResource(key){const qty=s.bagResources[key]||0;if(qty<=0)return;s[key]+=qty;s.bagResources[key]=0;save();toast('Itens transferidos da Bolsa para o estoque!')}
+function renderAccelerators(){
+ const resources=[['wood','🪵','Madeira'],['stone','🪨','Pedra'],['food','🌾','Alimento'],['crystal','🔷','Cristais']];
+ const resourceHtml=resources.filter(([key])=>(s.bagResources[key]||0)>0).map(([key,icon,label])=>`<div class="building"><div class="ico">${icon}</div><div class="info"><b>${label}</b><small>Quantidade na Bolsa: <strong>${s.bagResources[key]}</strong></small></div><button onclick="claimBagResource('${key}')">Transferir para estoque</button></div>`).join('');
+ const configs=[['construction','🏗️','Construção',s.pendingBuildings,(x)=>x.id==='tree'?'Árvore Ancestral':buildingDefs.find(b=>b.id===x.id)?.name],['research','🔬','Pesquisa',s.pendingResearch,(x)=>researchDefs.find(r=>r.id===x.id)?.name],['character','🧑‍🌾','Personagem',s.pendingCharacters,(x)=>characterTypes[x.type]?.label]];
+ const accelHtml=configs.map(([type,icon,label,list,name])=>`<div class="building"><div class="ico">${icon}</div><div class="info"><b>${acceleratorNames[type]}</b><small>Na Bolsa: <strong>${s.accelerators[type]||0}</strong> · Reduz 25% do tempo restante</small>${list.map((x,i)=>`<small>${name(x)} — ${fmt(x.ends-Date.now())} restantes</small><button style="margin:4px 4px 0 0" onclick="useAccelerator('${type}',${i})" ${!s.accelerators[type]?'disabled':''}>Usar acelerador</button>`).join('')||'<small>Nenhuma atividade em andamento desta categoria.</small>'}</div></div>`).join('');
+ $('bagContents').innerHTML=(resourceHtml||'<p class="muted">Nenhum recurso comprado guardado na Bolsa.</p>')+'<h3 style="font-size:13px;color:#e8c66d;margin:14px 0 6px">⚡ Aceleradores</h3>'+accelHtml;
+}
+
+function completeCharacters(){
+ const now=Date.now(),done=s.pendingCharacters.filter(c=>now>=c.ends);
+ if(!done.length)return;
+ s.pendingCharacters=s.pendingCharacters.filter(c=>now<c.ends);
+ done.forEach(c=>{s.characters.push({type:c.type,createdAt:now});s.totalWorkers++;s.capacity++});
+ save();toast(done.length===1?characterTypes[done[0].type].label+' ficou pronto!':done.length+' personagens ficaram prontos!');
+}
+function completeJobs(){let completed=[];s.jobs=s.jobs.filter(j=>{if(Date.now()<j.ends)return true;let p=sites.find(x=>x.id===j.id);if(p){s[p.res]+=j.reward;completed.push('+'+j.reward+' '+p.unit)}return false});if(completed.length){save();toast('Coleta concluída! '+completed.join(', ')+' depositados no estoque.')}}
+
+const buildingDefs=[
+ {id:'camp',icon:'⛺',name:'Acampamento',desc:'Aumenta em 5 a capacidade de trabalhadores.',cost:{wood:100,stone:60},capacity:5,seconds:90},
+ {id:'characterHut',icon:'🛖',name:'Casa dos Recrutas',desc:'Permite recrutar mais 2 trabalhadores.',cost:{wood:120,food:80},recruit:2,seconds:120},
+ {id:'infirmary',icon:'🏥',name:'Enfermaria',desc:'Cuida dos trabalhadores e será importante nas expedições.',cost:{wood:100,stone:90},seconds:150},
+ {id:'warehouse',icon:'🏚️',name:'Armazém',desc:'Aumenta a capacidade de armazenamento de recursos.',cost:{wood:140,stone:100},seconds:120},
+ {id:'researchCenter',icon:'🔬',name:'Centro de Pesquisas',desc:'Desbloqueia pesquisas que aceleram construções e evoluções.',cost:{wood:180,stone:130,crystal:15},seconds:180}
+];
+function finishBuilding(id){let b=buildingDefs.find(x=>x.id===id);if(!b||s[id])return;s[id]=1;if(b.capacity)s.capacity+=b.capacity;if(b.recruit){s.totalWorkers+=b.recruit;s.capacity+=b.recruit}}
+function build(id){let b=buildingDefs.find(x=>x.id===id);if(!b)return;if(s[id]||s.pendingBuildings.some(x=>x.id===id)){toast('Esta estrutura já foi construída ou está em construção.');return}for(let [k,v] of Object.entries(b.cost)){if(s[k]<v){toast('Recursos insuficientes para construir.');return}}for(let [k,v] of Object.entries(b.cost))s[k]-=v;let started=Date.now();s.pendingBuildings.push({id,started,ends:started+b.seconds*1000});save();toast('Construção de '+b.name+' iniciada!')}
+function completeBuildings(){const now=Date.now(),done=s.pendingBuildings.filter(x=>now>=x.ends);if(!done.length)return;s.pendingBuildings=s.pendingBuildings.filter(x=>now<x.ends);done.forEach(x=>{if(x.id==='tree'){s.tree=x.next;let reward=10+(x.next%5===0?25:0);s.gems+=reward;x.reward=reward}else finishBuilding(x.id)});save();done.forEach(x=>toast(x.id==='tree'?'Árvore evoluiu para o nível '+x.next+'! +'+x.reward+' gemas gratuitas.':buildingDefs.find(b=>b.id===x.id).name+' concluído!'))}
+function recruit(){if(!s.characterHut){toast('Construa a Casa dos Recrutas primeiro.');return}if(s.food<50||s.wood<30){toast('Recrutar custa 50 alimentos e 30 madeiras.');return}s.food-=50;s.wood-=30;s.totalWorkers++;s.capacity++;save();toast('Novo trabalhador recrutado!')}
+const characterTypes={
+ wood:{label:'Lenhador',icon:'🪓',resource:'madeira',cost:{wood:30,food:20},seconds:60},
+ stone:{label:'Minerador',icon:'⛏️',resource:'pedra',cost:{wood:20,food:20,stone:15},seconds:90},
+ food:{label:'Agricultor',icon:'🌾',resource:'alimento',cost:{wood:20,food:30},seconds:45},
+ crystal:{label:'Coletor de Cristais',icon:'💠',resource:'cristais',cost:{wood:40,stone:25,food:20},seconds:120}
+};
+function createCharacter(type){
+ const profession=characterTypes[type];if(!profession)return;
+ for(const [resource,amount] of Object.entries(profession.cost)){
+  if(s[resource]<amount){const names={wood:'madeira',stone:'pedra',food:'alimento',crystal:'cristais'};toast('Recursos insuficientes. Necessário: '+Object.entries(profession.cost).map(([k,v])=>v+' '+names[k]).join(', ')+'.');return}
+ }
+ for(const [resource,amount] of Object.entries(profession.cost))s[resource]-=amount;
+ const started=Date.now();
+ s.pendingCharacters.push({type,started,ends:started+profession.seconds*1000});
+ save();toast('Produção de '+profession.label+' iniciada! Tempo: '+profession.seconds+' segundos.');
+}
+window.createCharacter=createCharacter;
+function render(){
+ const vipLevel=getVipLevel(),currentTier=vipTiers[vipLevel-1],nextTier=vipTiers[vipLevel];
+ $('vipBadge').textContent='VIP '+vipLevel;$('vipCurrent').textContent='VIP '+vipLevel;$('vipLifetime').textContent=s.vipPurchasedGems.toLocaleString('pt-BR');
+ const nextTarget=nextTier?nextTier.required:vipTiers[9].required,previousTarget=currentTier?currentTier.required:0;
+ $('vipProgress').style.width=(vipLevel===10?100:Math.max(0,Math.min(100,(s.vipPurchasedGems-previousTarget)/(nextTarget-previousTarget)*100)))+'%';
+ $('vipNextText').textContent=vipLevel===10?'Você alcançou o VIP máximo!':`Faltam ${Math.max(0,nextTarget-s.vipPurchasedGems)} gemas compradas para chegar ao VIP ${vipLevel+1}.`;
+ $('vipBenefits').innerHTML=`<h3 style="font-size:13px;margin:12px 0 7px;color:#e8c66d">🎁 Benefícios de cada nível VIP</h3>${vipTiers.map(t=>`<div class="building vip-tier" title="${t.perks.join(' • ')}"><div class="ico">👑</div><div class="info"><b>VIP ${t.level} — ${t.title} ${vipLevel>=t.level?'✓':''}</b><small>Requer ${t.required.toLocaleString('pt-BR')} gemas compradas · ${t.discount}% de desconto na loja</small><small class="vip-perks">${t.perks.map(x=>'• '+x).join('<br>')}</small></div><span class="pill">${vipLevel>=t.level?'Conquistado':'Bloqueado'}</span></div>`).join('')}`;
+ $('vipShop').innerHTML=vipLevel<1?'<div class="site"><b>🔒 Loja bloqueada</b><p class="muted">Chegue ao VIP 1 para desbloquear a compra de recursos com gemas.</p></div>':shopPacks.map(pack=>{const discount=currentTier.discount,price=Math.max(1,Math.ceil(pack.price*(1-discount/100)));const detail=pack.amounts?`🪵 ${pack.amounts.wood} · 🪨 ${pack.amounts.stone} · 🌾 ${pack.amounts.food}`:`${pack.icon} ${pack.amount} ${pack.id==='crystal'?'cristais':pack.id==='wood'?'madeira':pack.id==='stone'?'pedras':'alimentos'}`;return `<div class="building"><div class="ico">${pack.icon}</div><div class="info"><b>${pack.name}</b><small>${detail}<br>${discount?`Preço VIP com ${discount}% de desconto: `:'Preço: '}💎 ${price} gemas</small></div><button onclick="buyShopPack('${pack.id}')">Comprar</button></div>`}).join('');
+ $('acceleratorShop').innerHTML=acceleratorPacks.map(p=>{const price=Math.max(1,Math.ceil(p.price*(1-(vipTiers[Math.max(0,vipLevel-1)]?.discount||0)/100)));return `<div class="building"><div class="ico">${p.icon}</div><div class="info"><b>${p.name}</b><small>Reduz 25% do tempo restante da atividade correspondente.</small><small>Preço: 💎 ${price}</small></div><button onclick="buyAccelerator('${p.id}')" ${vipLevel<1||s.gems<price?'disabled':''}>Comprar</button></div>`}).join('');
+
+ $('researchArea').innerHTML=`<p class="muted">Escolha o que sua civilização vai desenvolver. Cada pesquisa tem 5 níveis, custos próprios e benefícios permanentes.</p>${researchDefs.map(r=>{let lv=s.researchLevels[r.id]||0,cost=researchCost(lv),done=lv>=r.max,pending=s.pendingResearch.some(x=>x.id===r.id);let benefit=r.id==='logistics'?Math.round(lv*6)+'% menos tempo':('+'+lv*15+'% de '+(r.resource==='wood'?'madeira':r.resource==='food'?'alimento':'pedra'));return `<div class="building"><div class="ico">${r.icon}</div><div class="info"><b>${r.name} — nível ${lv}/${r.max}</b><small>${r.desc}<br>${r.effect} · Bônus atual: ${benefit}<br>${pending?'Pesquisa em andamento':done?'Nível máximo alcançado':`Próximo nível: 🔷 ${cost.crystal} cristais · 🌾 ${cost.food} alimentos${cost.wood?' · 🪵 '+cost.wood+' madeira':''}`}</small></div><button onclick="researchOne('${r.id}')" ${done||pending?'disabled':''}>${pending?'Em andamento':done?'Máximo':'Pesquisar'}</button></div>`}).join('')}`;
+ ['wood','stone','food','crystal','gems'].forEach(k=>$(k).textContent=s[k].toLocaleString('pt-BR'));
+ $('treeArt').textContent=treeAppearance(s.tree);$('treeArt').style.fontSize=(78+Math.min(42,s.tree*1.4))+'px';$('treeArt').style.filter=`drop-shadow(0 0 ${10+s.tree*1.2}px rgba(181,233,124,${Math.min(.9,.35+s.tree*.018)}))`;$('treeArt').style.transform=`scale(${1+Math.min(.18,s.tree*.006)})`;$('treeLevel').textContent='NÍVEL '+s.tree+' / 30';$('treeText').textContent=treeDescription(s.tree);$('treeProgress').style.width=(s.tree/30*100)+'%';$('treeStatus').textContent='Nível '+s.tree+' de 30';$('treeNext').textContent=s.tree===30?'Poder máximo alcançado':'Próximo: nível '+(s.tree+1);
+ let c=treeCost(s.tree+1);$('upgradeTree').disabled=s.tree===30;$('upgradeTree').textContent=s.tree===30?'✓ Nível máximo alcançado':'🌿 Evoluir Árvore Ancestral';$('treeCost').textContent=s.tree===30?'A Árvore Ancestral atingiu o nível máximo.':`Custo do nível ${s.tree+1}: 🪵 ${c.wood} madeira · 🪨 ${c.stone} pedra · Recompensa: 💎 ${10+((s.tree+1)%5===0?25:0)} gemas grátis`;
+ let busy=s.jobs.reduce((a,j)=>a+j.qty,0),free=s.totalWorkers-busy;$('available').textContent=free+' / '+s.capacity;$('busy').textContent=busy+' ocupados';$('total').textContent=s.totalWorkers;$('workerStage').textContent=s.camp?'Acampamento construído':'Equipe inicial';
+ $('sites').innerHTML=sites.map(p=>{let active=s.jobs.some(j=>j.id===p.id);let max=free;let choices=[1,10,max].filter((v,i,a)=>v<=max&&a.indexOf(v)===i);let selected=Math.min(max,Number(window.selectedQty?.[p.id]||1));return `<div class="site"><div class="siteTop"><div class="siteIcon">${p.icon}</div><div class="siteInfo"><b>${p.name}</b><small>${p.desc}<br>Base: ${p.base} ${p.unit} por trabalhador · tempo base: ${p.sec}s</small></div></div><div class="siteActions"><div class="qtyChoices">${choices.map(n=>`<button class="${selected===n?'selected':''}" onclick="chooseQty('${p.id}',${n})" ${free===0?'disabled':''}>${n===max&&max>10?'Todos':n}</button>`).join('')}</div><button class="sendBtn" onclick="send('${p.id}')" ${free===0?'disabled':''}>Enviar</button></div></div>`}).join('');
+ renderJobs();renderAccelerators();
+ $('unlockBuildings').textContent='Desbloqueado no nível 1';$('buildingIntro').textContent='As estruturas e a criação de personagens estão liberadas desde o nível 1. Construa usando os recursos coletados.';
+ $('pendingCharacters').innerHTML=s.pendingCharacters.length?'<h3 style="font-size:12px;margin:12px 0 6px;color:#e8c66d">⏳ Personagens em criação</h3>'+s.pendingCharacters.map((c,i)=>{let p=characterTypes[c.type],left=Math.max(0,c.ends-Date.now()),duration=c.ends-c.started,progress=Math.min(100,Math.max(0,(Date.now()-c.started)/duration*100));return `<div class="job"><div class="jobHead"><span>${p.icon} ${p.label}</span><strong>${fmt(left)}</strong></div><div class="progress"><span style="width:${progress}%"></span></div><div class="jobFoot"><span>Em criação...</span><span>${Math.floor(progress)}%</span></div></div>`}).join(''):'';
+ Object.keys(characterTypes).forEach(type=>{let count=s.characters.filter(c=>c.type===type).length;let counter=$('count-'+type);if(counter)counter.textContent='Na equipe: '+count});
+ $('characterList').innerHTML=s.characters.length?'<p class="muted" style="margin-top:12px">Especialistas recrutados: '+s.characters.length+'</p>'+Object.keys(characterTypes).map(type=>{let count=s.characters.filter(c=>c.type===type).length;return count?`<div class="building"><div class="ico">${characterTypes[type].icon}</div><div class="info"><b>${characterTypes[type].label}</b><small>${count} personagem(ns) especializado(s) em ${characterTypes[type].resource}</small></div></div>`:''}).join(''):'<p class="muted" style="margin-top:8px">Nenhum especialista recrutado ainda.</p>';
+ $('buildings').innerHTML=buildingDefs.map(b=>{let pending=s.pendingBuildings.find(x=>x.id===b.id);return `<div class="building"><div class="ico">${b.icon}</div><div class="info"><b>${b.name} ${s[b.id]?'✓':''}</b><small>${b.desc}<br>Custo: ${Object.entries(b.cost).map(([k,v])=>({wood:'🪵',stone:'🪨',food:'🌾',crystal:'🔷'}[k]+' '+v).join(' · '))}<br>${pending?'Em construção: '+fmt(pending.ends-Date.now()):'Tempo de construção: '+fmt(b.seconds*1000)}</small></div><button onclick="build('${b.id}')" ${s[b.id]||pending?'disabled':''}>${s[b.id]?'Construído':pending?'Construindo':'Construir'}</button></div>`}).join('')+(s.characterHut?'<button class="primary" onclick="recruit()">👤 Recrutar trabalhador — 30 madeira + 50 alimento</button>':'');
+
+}
+function showTab(name){
+ document.querySelectorAll('.tabPanel').forEach(p=>p.classList.toggle('hidden',p.id!=='tab-'+name));
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+window.showTab=showTab;
+window.selectedQty=window.selectedQty||{};function chooseQty(id,n){window.selectedQty[id]=n;render()}function send(id){let free=s.totalWorkers-s.jobs.reduce((a,j)=>a+j.qty,0);let n=Math.min(free,Number(window.selectedQty?.[id]||1));if(n<1){toast('Não há trabalhadores disponíveis.');return}startJob(id,n)}
+function renderJobs(){let box=$('jobs');if(!s.jobs.length){box.innerHTML='<p class="muted" style="margin-top:10px">Nenhum trabalhador em atividade. Os recursos coletados aparecem no estoque acima.</p>';return}box.innerHTML='<h2 style="margin-top:13px">⏳ Coletas em andamento</h2>'+s.jobs.map((j,i)=>{let p=sites.find(x=>x.id===j.id),now=Date.now(),duration=j.ends-j.started,remain=j.ends-now,progress=Math.min(100,Math.max(0,(now-j.started)/duration*100));return `<div class="job"><div class="jobHead"><span>${p.icon} ${p.name} · ${j.qty} trabalhador(es)</span><strong>${fmt(remain)}</strong></div><div class="progress"><span style="width:${progress}%"></span></div><div class="jobFoot"><span>Trabalhando... ${Math.floor(progress)}%</span><span>Ao concluir: +${j.reward} ${p.unit}</span></div><div class="jobActions"><button class="cancelJob" onclick="cancelJob(${i})" aria-label="Cancelar coleta">✕ Cancelar</button></div></div>`}).join('')}
+$('upgradeTree').onclick=upgradeTree;render();setInterval(()=>{completeCharacters();completeJobs();completeBuildings();completeResearch();renderJobs();render()},500);
+</script></body></html>

@@ -1,0 +1,23 @@
+# ECOVERSE Android — gerar APK automaticamente
+
+O aplicativo carrega o mesmo jogo web que está em `www/index.html`. A interface e as funções do protótipo são mantidas no pacote Android.
+
+## Gerar APK sem instalar Android Studio no seu computador
+
+Este projeto inclui uma automação do GitHub Actions para compilar o APK nos servidores do GitHub.
+
+1. Baixe e extraia este ZIP no computador.
+2. Entre em https://github.com e crie um repositório novo chamado `ecoverse`.
+3. Envie todos os arquivos e pastas extraídos para esse repositório (incluindo a pasta `.github`).
+4. No GitHub, abra a aba **Actions** e aguarde o fluxo **Gerar APK do ECOVERSE** terminar.
+5. Abra a execução concluída, vá em **Artifacts** e baixe `ECOVERSE-APK`.
+6. Extraia o ZIP do artifact. Dentro dele estará `app-debug.apk`.
+7. Envie o APK para seu celular Android, abra-o e autorize a instalação pelo navegador/gerenciador de arquivos quando solicitado.
+
+## Se fizer alterações no jogo
+Substitua `www/index.html` pela nova versão e envie a alteração ao GitHub. A automação compilará outro APK.
+
+## Importante
+- Este é um APK de depuração para testes, não uma versão assinada para publicação na Play Store.
+- O protótipo mantém o salvamento local no dispositivo. Não há login real, multiplayer, servidor, compras reais nem sincronização entre aparelhos.
+- O jogo incluído é a versão web ECOVERSE com Bolsa e aceleradores, embarcada localmente no app.
