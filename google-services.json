@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "699182981923-aqn10ud03fapg22gepg7udj1bqffbq5o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ecoverse.civilizacoes",
+            "certificate_hash": "9110d132a5ab369d19e63abfa93a32b8ca2eb156"
+          }
+        },
+        {
           "client_id": "699182981923-qaoircuctrajme29g4oobcssikoku7u4.apps.googleusercontent.com",
           "client_type": 3
         }
