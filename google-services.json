@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "699182981923",
+    "project_id": "ecoverse-dd03e",
+    "storage_bucket": "ecoverse-dd03e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:699182981923:android:f53424cfc19d1527136296",
+        "android_client_info": {
+          "package_name": "com.ecoverse.civilizacoes"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "699182981923-qaoircuctrajme29g4oobcssikoku7u4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcPiA_YSrnP9GUAbh16a3pPEIqRPDAQQ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "699182981923-qaoircuctrajme29g4oobcssikoku7u4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
