@@ -1,6 +1,13 @@
+
 {
   "appId": "com.ecoverse.civilizacoes",
   "appName": "ECOVERSE",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": ["google.com"]
+    }
+  }
 }
